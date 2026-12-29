@@ -101,6 +101,34 @@ body:has(#hall[open]){overflow:hidden}
 .fitChoice{display:flex;align-items:center;gap:6px;cursor:pointer}.fitChoice input{margin:0;accent-color:var(--pine);width:15px;height:15px}.fitChoice small{font-size:11px}
 @media(max-width:660px) and (orientation:portrait),(max-width:520px){.fitChoice{grid-column:1/-1}.hallTools{row-gap:9px}}
 @media(max-height:470px){.fitChoice small{display:none}.hallTools{gap:6px}.hallTools h2{font-size:20px}}
+.keep{position:absolute;pointer-events:none;overflow:hidden;display:grid;place-items:center;color:#4b544d;font:650 clamp(7px,.95cqw,11px)/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:repeating-linear-gradient(135deg,#27332c26 0 .3cqw,#27332c0d .3cqw 1.2cqw)}
+.dark .keep{color:#e6ece8;background:repeating-linear-gradient(135deg,#ffffff33 0 .3cqw,#ffffff0f .3cqw 1.2cqw)}
+.zone{position:absolute;pointer-events:none;border:1px dashed #0a9875}.dark .zone{border-color:#bff0d8}
+.limit{position:absolute;touch-action:none}
+.limit.h{left:0;right:0;height:16px;margin-top:-8px;cursor:ns-resize}.limit.v{top:0;bottom:0;width:16px;margin-left:-8px;cursor:ew-resize}
+.limit:before{content:'';position:absolute;left:50%;top:50%;width:46px;height:5px;transform:translate(-50%,-50%);border-radius:3px;background:var(--pine);box-shadow:0 0 0 1.5px #fffefa;opacity:.6}
+.limit.v:before{width:5px;height:46px}.limit:hover:before,.limit.moving:before{opacity:1}
+.fixture{position:absolute;border:0;padding:0;border-radius:0;touch-action:none;cursor:grab;z-index:1;overflow:hidden;color:#27302a;font:600 clamp(6px,1cqw,12px)/1.2 system-ui,sans-serif;box-shadow:.1cqw .2cqw .3cqw #211f1955;-webkit-user-select:none;-webkit-touch-callout:none}
+.fixture i{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#e7e8e3 0 .45cqw,#d3d6d0 .45cqw .9cqw);box-shadow:inset 0 0 0 1px #515a53}
+.fixture.mirror i{background:linear-gradient(120deg,#eef3f4,#bccace 38%,#f6f9f9 52%,#a9b8be);box-shadow:inset 0 0 0 .5cqw #1c1d1f}
+.fixture.radiator i{background:repeating-linear-gradient(90deg,#f4f3ef 0 .8cqw,#cfcfc9 .8cqw 1.1cqw);box-shadow:inset 0 0 0 1px #6d726c}
+.fixture span{position:relative;background:#fffefae8;border-radius:3px;padding:.2cqw .5cqw;max-width:calc(100% - .6cqw);overflow:hidden;text-overflow:ellipsis;pointer-events:none}.fixture span:empty{display:none}
+.fixture:hover{z-index:2;outline:1px solid #38604b;outline-offset:2px}.fixture.selected,.fixture:focus-visible{outline:2px solid #2c7256;outline-offset:2px;z-index:3}.dark .fixture.selected{outline-color:#c6f2d9}
+.fixture.conflict{outline:2px solid #da5431;outline-offset:1px}.fixture.moving{cursor:grabbing;z-index:4}
+#zoneSize{margin:5px 0 12px}#noFixtures{margin:8px 0 0}
+#fixtures .row{gap:6px}#kind{border:1px solid #d5d9d2;border-radius:7px;background:white;padding:5px 6px;font:inherit;font-size:12px;color:inherit;min-width:0}#addFixture{padding:5px 10px;font-size:12px}
+#fixtureList{display:grid;gap:5px;margin-top:10px}#fixtureList:empty{display:none}
+#fixtureList button{justify-content:space-between;border:1px solid #d9ddd5;padding:7px 10px;font-size:12px;min-width:0}#fixtureList span{overflow:hidden;text-overflow:ellipsis}#fixtureList small{font-weight:400}
+#fixtureList [aria-pressed=true]{color:var(--pine);background:var(--wash);border-color:var(--pine)}
+#fixtureFields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}#fixtureFields label:first-child{grid-column:1/-1}
+#removeFixture{color:var(--warn);margin-left:14px}
+@media(min-width:901px) and (max-height:820px){#zoneSize{margin:3px 0 8px}}
+.elevation{overflow:hidden}.elevation i{position:absolute;border:1px dashed #0a7a5e;box-shadow:0 0 0 999px #1f2a2421}
+.elevation .fx{background:repeating-linear-gradient(135deg,#eceeea 0 3px,#cfd3cd 3px 6px)}.elevation .fx b{border-radius:3px;background:#17231d;color:#fff}
+.rim{background:#161618}.side{background:linear-gradient(90deg,#8d8f8a,#d9dad5)}.side.horizontal{background:linear-gradient(#9a9c97,#e0e1dc)}
+.fitting{background:#e9e8e2;box-shadow:inset 0 0 0 2px #0000001f,inset 3px 3px 5px #ffffff59}
+.fitting.mirror{background:linear-gradient(118deg,#e9eef0,#b7c5ca 36%,#f7fafa 50%,#aab8be 78%,#dfe6e8);box-shadow:inset 0 0 0 9px #161618,inset 0 0 0 10px #3a3b3e}
+.fitting.radiator{background:repeating-linear-gradient(90deg,#f6f5f1 0 22px,#c9c9c3 22px 28px)}
 </style>
 </head>
 <body>
@@ -131,20 +159,25 @@ body:has(#hall[open]){overflow:hidden}
 <button id="sizes" aria-pressed="false" title="Show width × height in centimetres"><svg class="s"><use href="#size-i"/></svg>Sizes</button></div>
 <div class="row"><button id="reset" title="Restore the original arrangement" aria-label="Restore original arrangement"><svg class="s"><use href="#reset-i"/></svg><span>Reset layout</span></button>
 <button id="enterHall" aria-haspopup="dialog"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D hallway</button></div></div>
-<div class="stage" id="stage"><div class="wall" id="wall" role="group" aria-label="Wall, 386 cm wide by 224 cm high"><div class="dim across">386 cm</div><div class="dim down">224 cm</div><div class="guide x" hidden></div><div class="guide y" hidden></div></div></div>
+<div class="stage" id="stage"><div class="wall" id="wall" role="group" aria-label="Wall, 386 cm wide by 224 cm high"><div class="dim across">386 cm</div><div class="dim down">224 cm</div><div class="guide x" hidden></div><div class="guide y" hidden></div><div class="keep" data-side="top"></div><div class="keep" data-side="bottom"></div><div class="keep" data-side="left"></div><div class="keep" data-side="right"></div><div class="zone" id="zoneBox" hidden></div><div class="limit h" data-side="top" title="Drag to set the highest point for pictures"></div><div class="limit h" data-side="bottom" title="Drag to set the lowest point for pictures"></div><div class="limit v" data-side="left" title="Drag to keep this end of the wall clear"></div><div class="limit v" data-side="right" title="Drag to keep this end of the wall clear"></div></div></div>
 <div class="info"><span id="status" role="status"></span><span id="count"></span></div>
 </div>
 <aside>
 <section><a class="micro" target="_blank" rel="noopener noreferrer" href="https://www.ikea.com/gb/en/p/pjaetteryd-picture-set-of-9-mist-in-the-forest-90567970/">IKEA · PJÄTTERYD <svg class="s"><use href="#ext-i"/></svg></a><h1>Mist in the forest</h1><p class="muted">9 canvases by Ian Winstanley<br>+ Your panorama · 120 × 40 cm</p><div class="collection" id="collection"></div>
 </section>
 <section class="block">
-<div class="between"><h3>Arrangement</h3><button id="shuffle" title="Create a random arrangement with at least 5 cm between pictures"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2c6 0 7 14 13 14h3m-3-3 3 3-3 3M3 19h2c2 0 3.5-1.6 5-4M14 9c1.2-2 2.6-4 4-4h3m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
+<div class="between"><h3>Arrangement</h3><button id="shuffle" title="Create a random arrangement inside the hanging area, at least 5 cm from other pictures and fixtures"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2c6 0 7 14 13 14h3m-3-3 3 3-3 3M3 19h2c2 0 3.5-1.6 5-4M14 9c1.2-2 2.6-4 4-4h3m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
 <div id="layouts" class="layouts"></div>
 <div class="between library"><button class="link" id="manage">My layouts</button><small id="sync" role="status"></small></div></section>
 <section class="block"><div class="between"><h3>Wall colour</h3><small id="tone"></small></div><div class="swatches" id="swatches"><label class="colour" title="Custom wall colour"><svg class="s"><use href="#plus-i"/></svg><input type="color" id="custom" aria-label="Custom wall colour"></label></div></section>
-<section class="block" id="position"><div class="between"><h3 id="selected">Whole arrangement</h3><button id="all" class="link" hidden>Whole set</button></div><p class="muted" id="detail"></p><div class="fields">
+<section class="block" id="position"><div class="between"><h3 id="selected">Whole arrangement</h3><button id="all" class="link" hidden>Whole set</button></div><p class="muted" id="detail"></p><div id="fixtureFields" hidden><label>Name<span class="field"><input id="fName" maxlength="30" autocomplete="off"></span></label><label>Width<span class="field"><input id="fW" type="number" min="1" max="386" step="0.1" required>cm</span></label><label>Height<span class="field"><input id="fH" type="number" min="1" max="224" step="0.1" required>cm</span></label></div><div class="fields">
 <label>From left<span class="field"><input id="left" type="number" min="0" step="0.1" required>cm</span></label><label>From top<span class="field"><input id="top" type="number" min="0" step="0.1" required>cm</span></label></div>
-<p id="clearance" class="muted"></p><button id="centre"><svg class="s"><use href="#centre-i"/></svg>Centre on wall</button></section>
+<p id="clearance" class="muted"></p><button id="centre"><svg class="s"><use href="#centre-i"/></svg><span id="centreText">Centre on wall</span></button><button id="removeFixture" class="link" hidden>Remove</button></section>
+<section class="block" id="zone"><div class="between"><h3>Hanging area</h3><button id="zoneReset" class="link" hidden>Use whole wall</button></div><p class="muted" id="zoneSize"></p><div class="fields">
+<label>Lowest, above floor<span class="field"><input id="zLow" type="number" min="0" step="1" required>cm</span></label><label>Highest, above floor<span class="field"><input id="zHigh" type="number" min="0" step="1" required>cm</span></label>
+<label>Clear at left end<span class="field"><input id="zLeft" type="number" min="0" step="1" required>cm</span></label><label>Clear at right end<span class="field"><input id="zRight" type="number" min="0" step="1" required>cm</span></label></div></section>
+<section class="block" id="fixtures"><div class="between"><h3>Fixtures</h3><span class="row"><select id="kind" aria-label="Type of fixture"></select><button id="addFixture" class="outline">Add</button></span></div>
+<p class="muted" id="noFixtures">Add a mirror, shelf or anything else already on the wall, and plan the pictures around it.</p><div id="fixtureList"></div></section>
 </aside></main>
 <dialog id="hall" aria-labelledby="hallTitle">
   <div class="hallView">
@@ -170,7 +203,7 @@ body:has(#hall[open]){overflow:hidden}
 <dialog id="plan" aria-labelledby="planTitle"><button class="icon close" aria-label="Close"><svg class="s"><use href="#close-i"/></svg></button><div id="planHost"><table id="sheet"><thead><tr><td></td></tr></thead><tbody><tr><td id="guide"></td></tr></tbody><tfoot><tr><td></td></tr></tfoot></table></div><footer><button id="print" class="primary">Print / Save PDF</button></footer></dialog>
 <dialog id="book" aria-labelledby="bookTitle">
 <div class="between"><h2 id="bookTitle">My layouts</h2><button class="icon close" aria-label="Close"><svg class="s"><use href="#close-i"/></svg></button></div>
-<p>Save a favourite before shuffling. Select a layout below to restore it. Undo takes you back.</p>
+<p>Save a favourite before shuffling. Select a layout below to restore it. Undo takes you back. The hanging area and fixtures belong to the wall, so they stay as they are whichever layout you open.</p>
 <form id="storeLayout"><input id="layoutName" required maxlength="60" placeholder="Name this layout" aria-label="Layout name" autocomplete="off"><button class="primary">Save layout</button></form>
 <p class="warn" id="bookError" role="alert"></p><div id="savedList"></div>
 <p>Layouts are stored in this browser for this file. Clearing browser data can remove them. Use <b>Save copy</b> to download the current layout as a standalone file.</p></dialog>
@@ -187,25 +220,29 @@ const names=['Original','Aligned','Split'];
 const width=[82,24,24,24,24,24,24,39,39,120],height=[65,32,32,32,32,32,32,65,65,40];
 const round=x=>Math.round(x*10)/10, clamp=(x,max)=>Math.min(Math.max(0,x),max);
 const label=i=>i===9?'Your panorama':`Picture ${i+1}`;
-function arrangement(k){
+// Things already on the wall. deep is how far each stands off it, in cm, for the 3D view.
+const kinds={Mirror:{w:60,h:90,deep:3,look:'mirror'},Shelf:{w:80,h:20,deep:18,look:'plain'},Radiator:{w:100,h:60,deep:10,look:'radiator'},'Light switch':{w:9,h:9,deep:1,look:'plain'},Fixture:{w:40,h:40,deep:3,look:'plain'}};
+const wholeWall={x:0,y:0,w:W,h:H},noLimits=()=>({left:0,right:0,top:0,bottom:0}),opposite={top:'bottom',bottom:'top',left:'right',right:'left'},minArea=20,maxFixtures=12;
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+function arrangement(k,box=wholeWall){
   const points=[
     [[0,0],[97,0],[126,0],[155,0],[0,80],[29,80],[58,80],[97,47],[140,47],[29.5,122]],
     [[47,0],[91.2,73],[121.6,73],[152,73],[0,73],[30.4,73],[60.8,73],[0,0],[137,0],[28,-48]],
     [[79,0],[216,0],[216,38],[216,76],[0,0],[0,38],[0,76],[32,0],[169,0],[60,73]]
   ][k];
   const items=points.map(([x,y],i)=>({x,y,w:width[i],h:height[i]}));
-  const b=bounds(items);
-  for(const a of items){a.x=round(a.x+(W-b.w)/2-b.x);a.y=round(a.y+(H-b.h)/2-b.y)}
+  const b=bounds(items),x=clamp(box.x+(box.w-b.w)/2,W-b.w),y=clamp(box.y+(box.h-b.h)/2,H-b.h);
+  for(const a of items){a.x=round(a.x+x-b.x);a.y=round(a.y+y-b.y)}
   return items;
 }
 function bounds(items){
   const x=Math.min(...items.map(a=>a.x)),y=Math.min(...items.map(a=>a.y));
   return {x,y,w:round(Math.max(...items.map(a=>a.x+a.w))-x),h:round(Math.max(...items.map(a=>a.y+a.h))-y)};
 }
-const initial=JSON.parse($('session').textContent)||{items:arrangement(0),layout:0,colour:paint.Chalk,id:'forest-v4'};
+const initial=JSON.parse($('session').textContent)||{items:arrangement(0),layout:0,colour:paint.Chalk,id:'forest-v6'};
 const storageKey='wall-studio:'+initial.id+':'+location.pathname;
 const storageMessage='Browser storage is unavailable or full. Use Save copy to keep this layout.';
-let state=initial, favourites=[],storageBlocked=false;
+let state={zone:noLimits(),fixtures:[],...initial}, favourites=[],storageBlocked=false;
 function unpack(saved){
   if(![9,10].includes(saved.items.length)||!/^#[a-f0-9]{6}$/i.test(saved.colour))throw Error();
   const items=saved.items.map(({x,y},i)=>{
@@ -221,11 +258,20 @@ function unpack(saved){
   }
   return {items,layout,colour:saved.colour};
 }
+// The hanging area and the fixtures belong to the wall, not to any one layout.
+function unpackWall({zone=noLimits(),fixtures=[]}){
+  const {left,right,top,bottom}=zone;
+  if(![left,right,top,bottom].every(v=>Number.isFinite(v)&&v>=0)||left+right>W-minArea||top+bottom>H-minArea||!Array.isArray(fixtures)||fixtures.length>maxFixtures)throw Error();
+  return {zone:{left,right,top,bottom},fixtures:fixtures.map(({name,kind,x,y,w,h})=>{
+    if(typeof name!=='string'||!Object.hasOwn(kinds,kind)||![x,y,w,h].every(Number.isFinite)||w<1||h<1||x<0||y<0||x>W-w+.01||y>H-h+.01)throw Error();
+    return {name:name.slice(0,30),kind,x,y,w,h};
+  })};
+}
 try{
-  const legacyKey='wall-studio:forest-v2:'+location.pathname;
-  const data=JSON.parse(localStorage.getItem(storageKey) ?? (initial.id==='forest-v4'?localStorage.getItem(legacyKey):null));
+  const earlier=key=>localStorage.getItem(`wall-studio:${key}:`+location.pathname);
+  const data=JSON.parse(localStorage.getItem(storageKey) ?? (initial.id==='forest-v6'?earlier('forest-v4') ?? earlier('forest-v2'):null));
   if(data){
-    const current=unpack(data.current);
+    const current={...unpack(data.current),...unpackWall(data.current)};
     favourites=data.layouts.map(entry=>({name:String(entry.name),value:unpack(entry.value)}));
     state=current;
   }
@@ -244,8 +290,11 @@ function persist(){
     return false;
   }
 }
-let chosen=-1, undo=[],redo=[],drag=null,toastTimer;
-const selection=()=>chosen<0?state.items:[state.items[chosen]];
+let chosen=-1,fixed=-1, undo=[],redo=[],drag=null,toastTimer;
+const selection=()=>fixed>=0?[state.fixtures[fixed]]:chosen<0?state.items:[state.items[chosen]];
+const area=()=>{const {left,right,top,bottom}=state.zone;return {x:left,y:top,w:round(W-left-right),h:round(H-top-bottom)}};
+const limited=()=>Object.values(state.zone).some(Boolean);
+const inside=(a,b)=>a.x>=b.x-.001&&a.y>=b.y-.001&&a.x+a.w<=b.x+b.w+.001&&a.y+a.h<=b.y+b.h+.001;
 const picture=i=>photos[i];
 function showFavourites(){
   const list=$('savedList');list.replaceChildren();
@@ -259,7 +308,7 @@ function showFavourites(){
     copy.textContent=name;caption.textContent=`${value.items.length} pictures · ${bounds(value.items).w} cm wide`;
     copy.append(caption);open.className='openLayout';open.append(preview,copy);
     open.onclick=()=>{
-      change(()=>{state={...value,items:value.items.map(a=>({...a}))};chosen=-1});
+      change(()=>{state={...state,...value,items:value.items.map(a=>({...a}))};chosen=fixed=-1});
       $('book').close();toast(`Restored ${name}`);
     };
     del.className='delete';del.textContent='Delete';del.setAttribute('aria-label',`Delete ${name}`);
@@ -281,21 +330,39 @@ $('storeLayout').onsubmit=e=>{
   if(!name||favourites.some(entry=>entry.name.toLowerCase()===name.toLowerCase())){
     $('bookError').textContent=name?'That name is already saved. Choose a different name.':'Enter a layout name.';return;
   }
-  favourites.unshift({name,value:snapshot()});
+  const {items,layout,colour}=snapshot();favourites.unshift({name,value:{items,layout,colour}});
   if(!persist()){favourites.shift();return}
   $('bookError').textContent='';$('layoutName').value='';showFavourites();$('savedList').scrollTop=0;
 };
-const snapshot=()=>({...state,items:state.items.map(a=>({...a}))});
+const snapshot=()=>({...state,items:state.items.map(a=>({...a})),fixtures:state.fixtures.map(a=>({...a})),zone:{...state.zone}});
 function remember(before){undo.push(before);if(undo.length>60)undo.shift();redo=[]}
 function change(fn){remember(snapshot());fn();render()}
-function historyStep(from,to){if(!from.length||drag)return;to.push(snapshot());state=from.pop();chosen=-1;render()}
+function historyStep(from,to){if(!from.length||drag)return;to.push(snapshot());state=from.pop();chosen=fixed=-1;render()}
 $('undo').onclick=()=>historyStep(undo,redo);$('redo').onclick=()=>historyStep(redo,undo);
-function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
-function choose(i){chosen=i;update()}
-function applyLayout(k){change(()=>{state.items=arrangement(k);state.layout=k;chosen=-1})}
-function shuffleLayout(){
+function toast(text){clearTimeout(toastTimer);(document.querySelector('dialog[open]')||document.body).append($('toast'));$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
+// Leaving a field commits what was typed in it before the selection moves on.
+function commit(){const field=document.activeElement;if(field?.matches('aside .field input'))field.blur()}
+function choose(i,fixture=false){commit();chosen=fixture?-1:i;fixed=fixture?i:-1;update()}
+function applyLayout(k){change(()=>{state.items=arrangement(k,area());state.layout=k;chosen=fixed=-1})}
+// The largest clear rectangles of the hanging area that stay `pad` away from every fixture.
+function clearSpaces(pad){
+  const box=area(),right=box.x+box.w,bottom=box.y+box.h,spaces=[],best=[];
+  const blocks=state.fixtures.map(f=>({x:f.x-pad,y:f.y-pad,w:f.w+2*pad,h:f.h+2*pad})).filter(f=>overlaps(f,box));
+  const cuts=(from,to,edges)=>[...new Set([from,to,...edges.filter(v=>v>from&&v<to)])].sort((a,b)=>a-b);
+  const xs=cuts(box.x,right,blocks.flatMap(f=>[f.x,f.x+f.w])),ys=cuts(box.y,bottom,blocks.flatMap(f=>[f.y,f.y+f.h]));
+  for(const [i,x] of xs.entries())for(const x1 of xs.slice(i+1))for(const [j,y] of ys.entries())for(const y1 of ys.slice(j+1)){
+    const space={x,y,w:x1-x,h:y1-y};if(!blocks.some(f=>overlaps(f,space)))spaces.push(space);
+  }
+  for(const space of spaces.sort((a,b)=>b.w*b.h-a.w*a.h)){
+    if(!best.some(larger=>inside(space,larger)))best.push(space);
+    if(best.length===3)break;
+  }
+  // Stay off the ceiling, floor and corners unless the hanging area already does.
+  return best.map(s=>{const x=Math.max(s.x,24),y=Math.max(s.y,20);return {x,y,w:Math.min(s.x+s.w,W-24)-x,h:Math.min(s.y+s.h,H-20)-y}});
+}
+function shuffleLayout(space){
   const pick=list=>list[Math.floor(Math.random()*list.length)];
-  const gap=pick([5,6,7,8,10,12]);
+  const gap=pick([5,6,7,8,10,12]),shape=Math.min(1.8,Math.max(.6,space.w/space.h));
   // Join neighbouring groups along similar-length edges, keeping each group intact.
   let groups=state.items.map(({w,h},i)=>[{x:0,y:0,w,h,i}]);
   while(groups.length>1){
@@ -305,9 +372,9 @@ function shuffleLayout(){
         const a=boxes[i],b=boxes[j];
         const w=horizontal?a.w+b.w+gap:Math.max(a.w,b.w);
         const h=horizontal?Math.max(a.h,b.h):a.h+b.h+gap;
-        if(w>338||h>184)continue;
+        if(w>space.w||h>space.h)continue;
         const unused=1-(a.w*a.h+b.w*b.h)/(w*h);
-        const aspect=Math.abs(Math.log(w/h/1.8));
+        const aspect=Math.abs(Math.log(w/h/shape));
         options.push({i,j,w,h,horizontal,score:unused+.12*aspect+Math.random()*.32});
       }
     }
@@ -323,18 +390,21 @@ function shuffleLayout(){
     groups=groups.filter((_,k)=>k!==i&&k!==j);groups.push(joined);
   }
   const group=groups[0],box=bounds(group);
-  if(box.w<box.h*1.15)return null;
-  return group.sort((a,b)=>a.i-b.i).map(({x,y,w,h})=>({x:x+(W-box.w)/2,y:y+(H-box.h)/2,w,h}));
+  if(shape>1.3&&box.w<box.h*1.15)return null;
+  return group.sort((a,b)=>a.i-b.i).map(({x,y,w,h})=>({x:round(x+space.x+(space.w-box.w)/2),y:round(y+space.y+(space.h-box.h)/2),w,h}));
 }
 $('shuffle').onclick=()=>{
   let items;
-  for(let n=0;n<30;n++){
-    items=shuffleLayout();
-    if(items&&items.some((a,i)=>a.x!==state.items[i].x||a.y!==state.items[i].y))break;
+  search:for(const space of clearSpaces(5))for(let n=0;n<40;n++){
+    items=shuffleLayout(space);
+    if(items&&items.some((a,i)=>a.x!==state.items[i].x||a.y!==state.items[i].y))break search;
     items=null;
   }
-  if(!items)items=arrangement(state.layout===1?2:1);
-  change(()=>{state.items=items;state.layout=-1;chosen=-1});
+  if(!items){
+    if(limited()||state.fixtures.length){toast('Not enough clear wall for a shuffle. Widen the hanging area or move a fixture.');return}
+    items=arrangement(state.layout===1?2:1);
+  }
+  change(()=>{state.items=items;state.layout=-1;chosen=fixed=-1});
 };
 $('reset').onclick=()=>applyLayout(0);
 for(const [k,name] of names.entries()){
@@ -355,6 +425,7 @@ const toggled=id=>$(id).getAttribute('aria-pressed')==='true';
 for(const id of ['grid','snap','sizes'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(!toggled(id)));wall.classList.toggle(id,toggled(id));update()};
 function render(){
   if(chosen>=state.items.length)chosen=-1;
+  if(fixed>=state.fixtures.length)fixed=-1;
   wall.style.backgroundColor=state.colour;
   const [r,g,b]=state.colour.slice(1).match(/../g).map(s=>parseInt(s,16));wall.classList.toggle('dark',.3*r+.6*g+.1*b<132);
   const tone=Object.keys(paint).find(n=>paint[n]===state.colour);$('tone').textContent=tone||state.colour;
@@ -365,61 +436,151 @@ function render(){
     svg.setAttribute('viewBox',`${box.x} ${box.y} ${box.w} ${box.h}`);
     svg.innerHTML=parts.map(a=>`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="2"/>`).join('');
   }
-  wall.querySelectorAll('.art').forEach(el=>el.remove());
+  wall.querySelectorAll('.art,.fixture').forEach(el=>el.remove());$('fixtureList').replaceChildren();
+  const grab=(el,i,fixture)=>{
+    el.dataset.index=i;el.onpointerdown=e=>start(e,i,fixture);el.onpointermove=move;el.onpointerup=finish;el.onpointercancel=cancelDrag;el.onlostpointercapture=cancelDrag;
+    el.onclick=e=>{if(e.detail===0)choose(i,fixture)};
+    wall.append(el);
+  };
+  // Fixtures sit under the pictures, and each has a row in the side panel. update() fills in both.
+  state.fixtures.forEach((f,i)=>{
+    const el=document.createElement('button'),row=document.createElement('button');
+    el.className='fixture '+kinds[f.kind].look;el.append(document.createElement('i'),document.createElement('span'));grab(el,i,true);
+    row.append(document.createElement('span'),document.createElement('small'));row.onclick=()=>{choose(i,true);$('position').scrollIntoView({block:'nearest'})};$('fixtureList').append(row);
+  });
+  $('noFixtures').hidden=!!state.fixtures.length;$('addFixture').disabled=state.fixtures.length>=maxFixtures;
   state.items.forEach((a,i)=>{
-    const el=document.createElement('button');el.className='art';el.setAttribute('aria-label',`${label(i)}, ${a.w} by ${a.h} cm`);el.dataset.index=i;
+    const el=document.createElement('button');el.className='art';el.setAttribute('aria-label',`${label(i)}, ${a.w} by ${a.h} cm`);
     el.style.width=a.w/W*100+'%';el.style.height=a.h/H*100+'%';
     const img=new Image();img.src=picture(i);img.draggable=false;img.alt='';el.append(img);
     const badge=document.createElement('span');badge.className='badge';badge.textContent=`${a.w} × ${a.h}`;el.append(badge);
-    el.onpointerdown=e=>start(e,i);el.onpointermove=move;el.onpointerup=finish;el.onpointercancel=cancelDrag;el.onlostpointercapture=cancelDrag;
-    el.onclick=e=>{if(e.detail===0)choose(i)};
-    wall.append(el);
+    grab(el,i,false);
   });
   update();persist();
 }
 function overlaps(a,b){return a.x<b.x+b.w-.001&&a.x+a.w>b.x+.001&&a.y<b.y+b.h-.001&&a.y+a.h>b.y+.001}
 function conflicts(){const pairs=[];state.items.forEach((a,i)=>{for(let j=0;j<i;j++)if(overlaps(a,state.items[j]))pairs.push([j,i])});return pairs}
+// What stands in the way of hanging: pictures over each other, over a fixture, or outside the hanging area.
+function clashes(){
+  const pairs=conflicts(),box=area(),covered=[],outside=[];
+  state.items.forEach((a,i)=>{
+    state.fixtures.forEach((f,j)=>{if(overlaps(a,f))covered.push([i,j])});
+    if(!inside(a,box))outside.push(i);
+  });
+  return {pairs,covered,outside};
+}
 function update(){
-  const pairs=conflicts(),bad=new Set(pairs.flat()),a=bounds(selection());
+  const {pairs,covered,outside}=clashes(),bad=new Set([...pairs.flat(),...covered.map(([i])=>i),...outside]),hit=new Set(covered.map(([,j])=>j));
+  const a=bounds(selection()),f=state.fixtures[fixed],z=state.zone,box=area(),pc=(v,of)=>v/of*100+'%';
+  const frame=(el,{x,y,w,h})=>Object.assign(el.style,{left:pc(x,W),top:pc(y,H),width:pc(w,W),height:pc(h,H)});
   for(const el of wall.querySelectorAll('.art')){
     const i=+el.dataset.index,p=state.items[i];el.style.left=p.x/W*100+'%';el.style.top=p.y/H*100+'%';
     el.classList.toggle('selected',chosen===i);el.classList.toggle('conflict',bad.has(i));el.setAttribute('aria-pressed',String(chosen===i));
   }
+  for(const [i,el] of [...wall.querySelectorAll('.fixture')].entries()){
+    const p=state.fixtures[i],size=`${p.w} × ${p.h}`,row=$('fixtureList').children[i];
+    frame(el,p);el.title=p.name;el.setAttribute('aria-label',`${p.name}, already on the wall, ${p.w} by ${p.h} cm`);
+    el.lastChild.textContent=p.w<30||p.h<8?'':toggled('sizes')?`${p.name} · ${size}`:p.name;
+    el.classList.toggle('selected',fixed===i);el.classList.toggle('conflict',hit.has(i));
+    for(const item of [el,row])item.setAttribute('aria-pressed',String(fixed===i));
+    row.firstChild.textContent=p.name;row.lastChild.textContent=size+' cm';
+  }
+  const bands={top:[0,0,W,z.top,'Too high'],bottom:[0,H-z.bottom,W,z.bottom,'Too low'],left:[0,z.top,z.left,box.h,'Keep clear'],right:[W-z.right,z.top,z.right,box.h,'Keep clear']};
+  for(const el of wall.querySelectorAll('.keep')){
+    const [x,y,w,h,text]=bands[el.dataset.side];frame(el,{x,y,w,h});el.textContent=w>=34&&h>=9?text:'';
+  }
+  frame($('zoneBox'),box);$('zoneBox').hidden=!limited();
+  for(const el of wall.querySelectorAll('.limit')){
+    const side=el.dataset.side;
+    if(side==='top'||side==='bottom')el.style.top=pc(side==='top'?z.top:H-z.bottom,H);else el.style.left=pc(side==='left'?z.left:W-z.right,W);
+  }
+  $('zLow').value=z.bottom;$('zHigh').value=round(H-z.top);$('zLeft').value=z.left;$('zRight').value=z.right;$('zoneReset').hidden=!limited();
+  $('zoneSize').textContent=limited()?`${box.w} × ${box.h} cm of the wall is for pictures.`:'The whole wall. Set limits below, or drag an edge of the wall inwards.';
   [...$('collection').children].forEach((el,i)=>el.classList.toggle('active',chosen===i));
   [...$('layouts').children].forEach((el,k)=>el.setAttribute('aria-pressed',String(state.layout===k)));
   $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
-  $('selected').textContent=chosen<0?'Whole arrangement':label(chosen);$('all').hidden=chosen<0;$('position').classList.toggle('single',chosen>=0);
-  $('detail').textContent=`${a.w} × ${a.h} cm`;
+  $('selected').textContent=f?f.name:chosen<0?'Whole arrangement':label(chosen);$('all').hidden=chosen<0&&!f;$('position').classList.toggle('single',chosen>=0||!!f);
+  $('detail').textContent=`${a.w} × ${a.h} cm`+(f?' · already on the wall':'');
+  $('fixtureFields').hidden=$('removeFixture').hidden=!f;
+  if(f){$('fName').value=f.name;$('fW').value=f.w;$('fH').value=f.h}
+  $('centreText').textContent=!f&&limited()?'Centre in hanging area':'Centre on wall';
   $('left').value=a.x;$('top').value=a.y;$('left').max=round(W-a.w);$('top').max=round(H-a.h);
   $('clearance').textContent=`Right ${round(W-a.w-a.x)} cm  ·  Bottom ${round(H-a.h-a.y)} cm`;
-  $('count').textContent=`${state.items.length} pictures${toggled('grid')?'  ·  10 cm grid':''}`;
-  $('status').classList.toggle('warn',!!pairs.length);
-  $('status').innerHTML=pairs.length?`Overlap: ${pairs.map(([i,j])=>`${i+1} & ${j+1}`).join(', ')}`:'<svg class="s"><use href="#drag-i"/></svg>'+(drag?`Left ${a.x} cm · Top ${a.y} cm`:chosen<0?'Drag a picture to move it. Select one for exact positioning.':'Arrow keys: 1 cm · Shift: 0.1 cm · Esc: whole set');
+  const fitted=state.fixtures.length;
+  $('count').textContent=`${state.items.length} pictures${fitted?`  ·  ${fitted} fixture${fitted>1?'s':''}`:''}${toggled('grid')?'  ·  10 cm grid':''}`;
+  const notes=[];
+  if(pairs.length)notes.push(`Overlap: ${pairs.map(([i,j])=>`${i+1} & ${j+1}`).join(', ')}`);
+  if(covered.length)notes.push(`Over a fixture: ${covered.map(([i,j])=>`${i+1} on ${state.fixtures[j].name}`).join(', ')}`);
+  if(outside.length)notes.push(`Outside hanging area: ${outside.map(i=>i+1).join(', ')}`);
+  const tip=drag?.side?`Pictures from ${z.bottom} to ${round(H-z.top)} cm above the floor · ${box.w} cm across`:drag?`Left ${a.x} cm · Top ${a.y} cm`:f?'Arrow keys: 1 cm · Shift: 0.1 cm · Delete: remove · Esc: whole set':chosen<0?'Drag a picture to move it. Select one for exact positioning.':'Arrow keys: 1 cm · Shift: 0.1 cm · Esc: whole set';
+  $('status').classList.toggle('warn',!!notes.length);
+  if(notes.length)$('status').textContent=notes.join(' · ');else $('status').innerHTML='<svg class="s"><use href="#drag-i"/></svg>'+tip;
 }
 $('all').onclick=()=>choose(-1);
-$('stage').onpointerdown=e=>{if(!drag&&!e.target.closest('.art'))choose(-1)};
+$('stage').onpointerdown=e=>{if(!drag&&!e.target.closest('.art,.fixture,.limit'))choose(-1)};
 function reposition(x,y){
   const a=bounds(selection()),dx=round(clamp(x,W-a.w)-a.x),dy=round(clamp(y,H-a.h)-a.y);
   if(!dx&&!dy){update();return}
   const focus=document.activeElement?.classList.contains('art');
-  remember(snapshot());for(const p of selection()){p.x=round(p.x+dx);p.y=round(p.y+dy)}state.layout=-1;update();persist();
+  remember(snapshot());for(const p of selection()){p.x=round(p.x+dx);p.y=round(p.y+dy)}if(fixed<0)state.layout=-1;update();persist();
   if(focus)wall.querySelector('.selected')?.focus({preventScroll:true});
 }
 for(const id of ['left','top']){
   const input=$(id);input.onchange=()=>{const a=bounds(selection()),n=input.valueAsNumber;if(!Number.isFinite(n))return update();reposition(id==='left'?n:a.x,id==='top'?n:a.y)};
   input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
 }
-$('centre').onclick=()=>{const a=bounds(selection());reposition((W-a.w)/2,(H-a.h)/2)};
+$('centre').onclick=()=>{const a=bounds(selection()),box=fixed<0?area():wholeWall;reposition(box.x+(box.w-a.w)/2,box.y+(box.h-a.h)/2)};
+// An edit made in the side panel. Nothing on the wall is rebuilt, so a drag that begins as a field loses focus keeps its picture.
+function amend(fn){remember(snapshot());fn();update();persist()}
+for(const kind of Object.keys(kinds))$('kind').add(new Option(kind==='Fixture'?'Something else':kind,kind));
+$('addFixture').onclick=()=>{
+  const kind=$('kind').value,{w,h}=kinds[kind],taken=[...state.items,...state.fixtures];
+  let name=kind,spot={x:round((W-w)/2),y:round((H-h)/2)},least=Infinity;
+  for(let n=2;state.fixtures.some(f=>f.name===name);n++)name=`${kind} ${n}`;
+  // The clear spot nearest the middle of the wall, 5 cm from everything else.
+  for(let x=0;x<=W-w;x+=2)for(let y=0;y<=H-h;y+=2){
+    const cost=Math.abs(x+w/2-W/2)+2*Math.abs(y+h/2-H/2);
+    if(cost<least&&!taken.some(a=>overlaps(a,{x:x-5,y:y-5,w:w+10,h:h+10}))){least=cost;spot={x,y}}
+  }
+  change(()=>{state.fixtures.push({name,kind,...spot,w,h});chosen=-1;fixed=state.fixtures.length-1});
+  $('position').scrollIntoView({block:'nearest'});toast(`${name} added. Drag it to where it hangs and set its size.`);
+};
+$('fName').onchange=()=>{
+  const f=state.fixtures[fixed],name=$('fName').value.trim();
+  if(!f||!name||name===f.name)return update();
+  amend(()=>f.name=name);
+};
+for(const [id,side,span] of [['fW','w',W],['fH','h',H]])$(id).onchange=()=>{
+  const f=state.fixtures[fixed],n=round(Math.min(Math.max(1,$(id).valueAsNumber),span));
+  if(!f||!Number.isFinite(n)||n===f[side])return update();
+  amend(()=>{f[side]=n;f.x=round(clamp(f.x,W-f.w));f.y=round(clamp(f.y,H-f.h))});
+};
+$('removeFixture').onclick=()=>{if(fixed>=0)change(()=>{state.fixtures.splice(fixed,1);fixed=-1})};
+// Each limit is kept as the depth of wall to leave clear at that edge.
+for(const [id,side,margin] of [['zLow','bottom',n=>n],['zHigh','top',n=>H-n],['zLeft','left',n=>n],['zRight','right',n=>n]])$(id).onchange=()=>{
+  const z=state.zone,span=side==='left'||side==='right'?W:H,n=round(clamp(margin($(id).valueAsNumber),span-z[opposite[side]]-minArea));
+  if(!Number.isFinite(n)||n===z[side])return update();
+  amend(()=>z[side]=n);
+};
+$('zoneReset').onclick=()=>amend(()=>state.zone=noLimits());
+for(const input of document.querySelectorAll('#zone input,#fixtureFields input'))input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
+for(const el of wall.querySelectorAll('.limit')){
+  el.onpointerdown=e=>start(e,-1,false,el.dataset.side);el.onpointermove=move;el.onpointerup=finish;el.onpointercancel=cancelDrag;el.onlostpointercapture=cancelDrag;
+}
+// What a drag is moving: a picture, a fixture, or the limits of the hanging area.
+const held=(from,d)=>d.side?from.zone:(d.fixture?from.fixtures:from.items)[d.i];
 const line=axis=>wall.querySelector('.guide.'+axis);
-function start(e,i){
+function start(e,i,fixture,side){
   if(drag||e.button!==0||!e.isPrimary)return;
-  const el=e.currentTarget;el.setPointerCapture(e.pointerId);drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,before:snapshot(),i,moved:false};choose(i);
+  commit();
+  const el=e.currentTarget;el.setPointerCapture(e.pointerId);drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,before:snapshot(),i,fixture,side,moved:false};if(!side)choose(i,fixture);
 }
 function snapped(pos,axis,size,max,bypass){
   const guide=line(axis);guide.hidden=true;
   if(bypass||!toggled('snap'))return round(clamp(pos,max-size));
-  const targets=[0,max/2,max];
-  state.items.forEach((a,i)=>{if(i!==chosen){const s=axis==='x'?a.w:a.h;targets.push(a[axis],a[axis]+s/2,a[axis]+s)}});
+  const box=area(),from=axis==='x'?box.x:box.y,span=axis==='x'?box.w:box.h,own=held(state,drag);
+  const targets=[0,max/2,max,from,from+span/2,from+span];
+  for(const a of [...state.items,...state.fixtures])if(a!==own){const s=axis==='x'?a.w:a.h;targets.push(a[axis],a[axis]+s/2,a[axis]+s)}
   let best=clamp(pos,max-size),dist=1.6,target=null;
   for(const offset of [0,size/2,size]){
     const p=pos+offset;
@@ -433,25 +594,32 @@ function move(e){
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.moved&&Math.hypot(dx,dy)<3)return;
-  drag.moved=true;drag.el.classList.add('moving');const rect=wall.getBoundingClientRect(),a=state.items[drag.i],p=drag.before.items[drag.i];
-  a.x=snapped(p.x+dx*W/rect.width,'x',a.w,W,e.altKey);a.y=snapped(p.y+dy*H/rect.height,'y',a.h,H,e.altKey);state.layout=-1;update();
+  drag.moved=true;drag.el.classList.add('moving');const rect=wall.getBoundingClientRect(),a=held(state,drag),p=held(drag.before,drag),{side}=drag;
+  if(side){
+    const upright=side==='left'||side==='right',shift=(upright?dx*W/rect.width:dy*H/rect.height)*(side==='left'||side==='top'?1:-1);
+    a[side]=Math.round(clamp(p[side]+shift,(upright?W:H)-p[opposite[side]]-minArea));
+  }else{
+    a.x=snapped(p.x+dx*W/rect.width,'x',a.w,W,e.altKey);a.y=snapped(p.y+dy*H/rect.height,'y',a.h,H,e.altKey);if(!drag.fixture)state.layout=-1;
+  }
+  update();
 }
 function stop(){const d=drag;drag=null;d.el.classList.remove('moving');line('x').hidden=line('y').hidden=true;if(d.el.hasPointerCapture(d.id))d.el.releasePointerCapture(d.id);update();return d}
 function finish(e){
   if(!drag||drag.id!==e.pointerId)return;
-  const d=stop(),p=d.before.items[d.i],a=state.items[d.i];
-  if(p.x!==a.x||p.y!==a.y){remember(d.before);persist()}else state.layout=d.before.layout;
+  const d=stop();
+  if(JSON.stringify(held(d.before,d))!==JSON.stringify(held(state,d))){remember(d.before);persist()}else state.layout=d.before.layout;
   update();
 }
 function cancelDrag(e){if(drag&&(!e||drag.id===e.pointerId)){state=drag.before;stop()}}
 document.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||e.target.matches('input'))return;
+  if(document.querySelector('dialog[open]')||e.target.matches('input,select'))return;
   if(e.key==='Escape'){if(drag)cancelDrag();else choose(-1);return}
   if(drag)return;
   const key=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&(key==='z'||key==='y')){e.preventDefault();(e.shiftKey||key==='y'?$('redo'):$('undo')).click();return}
   const step=e.shiftKey?.1:1,d={ArrowUp:[0,-step],ArrowDown:[0,step],ArrowRight:[step,0],ArrowLeft:[-step,0]}[e.key];
-  if(d&&chosen>=0){e.preventDefault();const p=state.items[chosen];reposition(p.x+d[0],p.y+d[1])}
+  if(d&&(chosen>=0||fixed>=0)){e.preventDefault();const p=selection()[0];reposition(p.x+d[0],p.y+d[1])}
+  if(fixed>=0&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();$('removeFixture').click()}
 });
 function freeSlot(items){
   const group=bounds(items),xs=[133,0,266],ys=[92,0,184];
@@ -474,7 +642,15 @@ function gap(a,b){
 function fillPlan(){
   // The sheet is lent to the page for printing; take it back if the browser never said it had finished.
   $('planHost').append($('sheet'));
-  const items=state.items,b=bounds(items),pairs=conflicts();
+  const items=state.items,b=bounds(items),{pairs,covered,outside}=clashes(),z=state.zone,box=area(),tag=i=>String.fromCharCode(65+i);
+  const place=a=>`left:${a.x/W*100}%;top:${a.y/H*100}%;width:${a.w/W*100}%;height:${a.h/H*100}%`;
+  const cells=a=>[`${a.w} × ${a.h}`,a.x,a.y,H-a.y,a.x+a.w/2,W-a.w-a.x,H-a.h-a.y].map(v=>`<td>${typeof v==='number'?round(v):v}</td>`).join('');
+  const faults=[];
+  if(pairs.length)faults.push(`Overlapping pictures: ${pairs.map(([i,j])=>`${i+1} and ${j+1}`).join('; ')}.`);
+  if(covered.length)faults.push(`Over a fixture: ${covered.map(([i,j])=>`${i+1} on ${tag(j)}`).join('; ')}.`);
+  if(outside.length)faults.push(`Outside the hanging area: ${outside.map(i=>i+1).join(', ')}.`);
+  const zoneRow=limited()?`<div><dt>Hanging area</dt><dd>${box.w} cm wide, ${box.h} cm high · ${z.bottom} to ${round(H-z.top)} cm above the floor${z.left||z.right?` · ${z.left} cm clear at the left end, ${z.right} at the right`:''}</dd></div>`:'';
+  const check=state.fixtures.length?'<li>The lettered fixtures are drawn from the sizes you entered. Measure one against its row in the table before marking up. If it is out, correct it in the editor first.</li>':'';
   let tight=[Infinity];
   items.forEach((a,i)=>{for(let j=0;j<i;j++){const g=gap(a,items[j]);if(g<tight[0])tight=[g,j+1,i+1]}});
   // Hang the largest first, then work outwards from it.
@@ -482,21 +658,22 @@ function fillPlan(){
   const from=i=>Math.hypot(items[i].x+items[i].w/2-items[first].x-items[first].w/2,items[i].y+items[i].h/2-items[first].y-items[first].h/2);
   const order=items.map((_,i)=>i).sort((i,j)=>from(i)-from(j)).map(i=>i+1);
   const tone=Object.keys(paint).find(n=>paint[n]===state.colour)||state.colour;
-  const marks=items.map((a,i)=>`<div style="left:${a.x/W*100}%;top:${a.y/H*100}%;width:${a.w/W*100}%;height:${a.h/H*100}%"><img data-i="${i}" alt=""><b>${i+1}</b></div>`).join('');
-  const rows=items.map((a,i)=>`<tr><td>${i+1}${i===9?' · Panorama':''}<img data-i="${i}" alt="${label(i)}"></td>${[`${a.w} × ${a.h}`,a.x,a.y,H-a.y,a.x+a.w/2,W-a.w-a.x,H-a.h-a.y].map(v=>`<td>${typeof v==='number'?round(v):v}</td>`).join('')}</tr>`).join('');
+  const marks=(limited()?`<i style="${place(box)}"></i>`:'')+state.fixtures.map((f,i)=>`<div class="fx" style="${place(f)}"><b>${tag(i)}</b></div>`).join('')+items.map((a,i)=>`<div style="${place(a)}"><img data-i="${i}" alt=""><b>${i+1}</b></div>`).join('');
+  const rows=items.map((a,i)=>`<tr><td>${i+1}${i===9?' · Panorama':''}<img data-i="${i}" alt="${label(i)}"></td>${cells(a)}</tr>`).join('')
+    +(state.fixtures.length?'<tr><th colspan="8">Already on the wall</th></tr>':'')+state.fixtures.map((f,i)=>`<tr><td>${tag(i)} · ${esc(f.name)}</td>${cells(f)}</tr>`).join('');
   $('guide').innerHTML=`<div class="sheetHead"><div><h2 id="planTitle">Hanging plan</h2><p>Mist in the forest · ${items.length} pictures on a ${W} × ${H} cm wall · all measurements in centimetres</p></div><p>${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p></div>
-<p class="warn"${pairs.length?'':' hidden'}>Overlapping pictures: ${pairs.map(([i,j])=>`${i+1} and ${j+1}`).join('; ')}. Resolve these before hanging.</p>
+<p class="warn"${faults.length?'':' hidden'}>${faults.join(' ')} Resolve these before hanging.</p>
 <div class="sheetTop"><figure><p>Ceiling · ${W} cm wide</p><div class="elevation" style="background:${state.colour}">${marks}</div><figcaption><span>◂ Far end of hall</span><span>Floor · ${H} cm high</span><span>Front door ▸</span></figcaption></figure>
-<dl><div><dt>Wall</dt><dd>${W} cm wide, ${H} cm high · ${tone}</dd></div>
+<dl><div><dt>Wall</dt><dd>${W} cm wide, ${H} cm high · ${tone}</dd></div>${zoneRow}
 <div><dt>Arrangement</dt><dd>${b.w} cm wide, ${b.h} cm high overall</dd></div>
-<div><dt>Clear wall around it</dt><dd>${b.x} left · ${round(W-b.x-b.w)} right · ${b.y} above · ${round(H-b.y-b.h)} below</dd></div>
+<div><dt>Clear wall around it</dt><dd>${round(b.x)} left · ${round(W-b.x-b.w)} right · ${round(b.y)} above · ${round(H-b.y-b.h)} below</dd></div>
 <div><dt>Tightest gap</dt><dd>${pairs.length?'Pictures overlap':tight[0]===Infinity?'No pictures side by side':`${round(tight[0])} cm, between pictures ${tight[1]} and ${tight[2]}`}</dd></div>
 <div><dt>Hang in this order</dt><dd>${order.join(', ')}</dd></div></dl></div>
 <div class="scroll"><table class="marks"><thead><tr><th>Picture</th><th>Size<small>wide × high</small></th><th>Left edge<small>from left end</small></th><th>Top edge<small>below ceiling</small></th><th>Top edge<small>above floor</small></th><th>Centre<small>from left end</small></th><th>Right edge<small>to right end</small></th><th>Bottom edge<small>to floor</small></th></tr></thead><tbody>${rows}</tbody></table></div>
 <ol class="steps"><li>Face the picture wall. The left end is the far end of the hall; the front door is on your right.</li>
 <li>For each picture, measure along from the left end and down from the ceiling, then pencil in its top-left corner. “Above floor” is the same point measured up from the floor, as a check.</li>
 <li>Start with picture ${first+1}, the largest, and work outwards in the order given. Check each top edge with a spirit level before fixing.</li>
-<li>These are the edges of each canvas, not drill points. Measure how far the fixing sits below the top of the canvas and move your mark down by that much. For a single central hook, use the Centre column.</li></ol>`;
+<li>These are the edges of each canvas, not drill points. Measure how far the fixing sits below the top of the canvas and move your mark down by that much. For a single central hook, use the Centre column.</li>${check}</ol>`;
   for(const im of $('guide').querySelectorAll('img'))im.src=picture(+im.dataset.i);
 }
 $('showPlan').onclick=()=>{fillPlan();$('plan').showModal()};$('print').onclick=()=>window.print();
@@ -504,7 +681,7 @@ $('showPlan').onclick=()=>{fillPlan();$('plan').showModal()};$('print').onclick=
 window.addEventListener('beforeprint',()=>{fillPlan();document.body.append($('sheet'))});
 window.addEventListener('afterprint',()=>$('planHost').append($('sheet')));
 $('save').onclick=()=>{
-  const html=source.replace(/(<script id="session" type="application\/json">)[\s\S]*?(<\/script>)/,(_,open,close)=>open+JSON.stringify({...state,id:Date.now().toString(36)})+close);
+  const html=source.replace(/(<script id="session" type="application\/json">)[\s\S]*?(<\/script>)/,(_,open,close)=>open+JSON.stringify({...state,id:Date.now().toString(36)}).replace(/</g,'\\u003c')+close);
   const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='My-wall-layout.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Reopen the downloaded HTML to continue editing.');
 };
 function fit(){
@@ -625,21 +802,25 @@ function buildHall(){
   opening(opposite,doorway[0],doorway[1],head);
   opposite.insertAdjacentHTML('beforeend',`<div class="architrave" style="left:${(doorway[0]-7)*cm}px;width:${(doorway[1]-doorway[0]+14)*cm}px;top:${(head-7)*cm}px"></div>`);
   const back=along(0,W,0,lights);back.style.backgroundColor=state.colour;
-  const thick=thickness;
-  state.items.forEach(({x,y,w,h},i)=>{
+  // Whatever is on the picture wall: a shadow on the plaster, four sides, then the face.
+  const hang=({x,y,w,h},deep,sides,face)=>{
     const shadow=document.createElement('div');shadow.className='cast';
     Object.assign(shadow.style,{left:x*cm+'px',top:y*cm+'px',width:w*cm+'px',height:h*cm+'px'});back.append(shadow);
     const parts=[];
-    for(const side of [x,x+w])parts.push(plane('edge',side,y,0,thick,h,'rotateY(-90deg)'));
-    for(const side of [y,y+h])parts.push(plane('edge horizontal',x,side,0,w,thick,'rotateX(90deg)'));
-    const face=plane('canvasFace',x,y,thick,w,h),src=picture(i);
-    const img=new Image();img.src=src;img.alt='';img.draggable=false;face.append(img);
-    for(const part of [...parts,face])part.centre=x+w/2;
+    for(const side of [x,x+w])parts.push(plane(sides,side,y,0,deep,h,'rotateY(-90deg)'));
+    for(const side of [y,y+h])parts.push(plane(sides+' horizontal',x,side,0,w,deep,'rotateX(90deg)'));
+    parts.push(plane(face,x,y,deep,w,h));
+    for(const part of parts)part.centre=x+w/2;
+    return parts.at(-1);
+  };
+  for(const f of state.fixtures){const {deep,look}=kinds[f.kind];hang(f,deep,look==='mirror'?'rim':'side','fitting '+look)}
+  state.items.forEach((a,i)=>{
+    const img=new Image();img.src=picture(i);img.alt='';img.draggable=false;hang(a,thickness,'edge','canvasFace').append(img);
   });
   $('hallUndo').disabled=!undo.length;
-  const warning=conflicts().length;
+  const {pairs,covered,outside}=clashes(),warning=pairs.length||covered.length?'Pictures overlap. Check the editor.':outside.length?'Pictures sit outside the hanging area.':'';
   $('hallSummary').classList.toggle('warn',!!warning);
-  $('hallSummary').textContent=warning?'Pictures overlap. Check the editor.':`${state.items.length} pictures · Shuffle also changes the editor.`;
+  $('hallSummary').textContent=warning||`${state.items.length} pictures · Shuffle also changes the editor.`;
   viewHall();
 }
 // Fit the projected corners, not the flat wall: the near edge can look much taller.
